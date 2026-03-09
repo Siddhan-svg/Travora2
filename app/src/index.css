@@ -1,0 +1,291 @@
+@import url('https://fonts.cdnfonts.com/css/satoshi');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Travora Color Palette */
+    --travora-green: 152 63% 47%;
+    --deep-forest: 152 61% 26%;
+    --slate-navy: 210 14% 21%;
+    --sage: 152 30% 60%;
+    --glass-white: 0 0% 100%;
+    
+    /* shadcn variables */
+    --background: 0 0% 98%;
+    --foreground: 210 14% 21%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 14% 21%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 14% 21%;
+    --primary: 152 63% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 30% 95%;
+    --secondary-foreground: 210 14% 21%;
+    --muted: 210 14% 96%;
+    --muted-foreground: 210 14% 45%;
+    --accent: 152 30% 95%;
+    --accent-foreground: 210 14% 21%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 14% 90%;
+    --input: 210 14% 90%;
+    --ring: 152 63% 47%;
+    --radius: 0.75rem;
+    --sidebar-background: 152 61% 26%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 152 63% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 152 40% 30%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 152 40% 30%;
+    --sidebar-ring: 152 63% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Satoshi', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Base */
+  .glass {
+    @apply backdrop-blur-[25px] bg-white/70;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-[25px] bg-slate-900/70;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .glass-card {
+    @apply backdrop-blur-[20px] bg-white/60 rounded-2xl;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  
+  .glass-card-hover:hover {
+    @apply bg-white/80;
+    box-shadow: 
+      0 12px 48px rgba(45, 177, 110, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-4px);
+  }
+  
+  /* Inner Glow Effect */
+  .inner-glow {
+    box-shadow: 
+      inset 0 0 60px rgba(45, 177, 110, 0.1),
+      0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+  
+  /* Glowing Border */
+  .glow-border {
+    border: 2px solid hsl(var(--travora-green));
+    box-shadow: 
+      0 0 20px rgba(45, 177, 110, 0.4),
+      0 0 40px rgba(45, 177, 110, 0.2);
+  }
+  
+  /* Magnetic Button Effect */
+  .magnetic-btn {
+    @apply relative overflow-hidden transition-all duration-200;
+  }
+  
+  .magnetic-btn::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+  
+  .magnetic-btn:hover::before {
+    transform: translateX(100%);
+  }
+  
+  /* Glass Input */
+  .glass-input {
+    @apply backdrop-blur-[15px] bg-white/40 rounded-xl px-4 py-3;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  .glass-input:focus {
+    @apply bg-white/60 outline-none;
+    border-color: hsl(var(--travora-green));
+    box-shadow: 0 0 0 3px rgba(45, 177, 110, 0.15);
+  }
+  
+  /* Glass Pill */
+  .glass-pill {
+    @apply backdrop-blur-[20px] bg-white/50 rounded-full px-6 py-2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Section Backgrounds */
+  .bg-gradient-mesh {
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(45, 177, 110, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(26, 107, 68, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(45, 177, 110, 0.04) 0%, transparent 70%),
+      linear-gradient(180deg, #fafcfb 0%, #f5f8f6 100%);
+  }
+  
+  /* Travora Green Gradient */
+  .bg-travora-gradient {
+    background: linear-gradient(135deg, hsl(var(--travora-green)) 0%, hsl(var(--deep-forest)) 100%);
+  }
+  
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--travora-green)) 0%, hsl(var(--deep-forest)) 100%);
+  }
+  
+  /* Scrollbar Styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(45, 177, 110, 0.3);
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(45, 177, 110, 0.5);
+  }
+}
+
+@layer utilities {
+  /* Animation Delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  
+  /* Perspective for 3D */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  /* Backdrop blur variants */
+  .backdrop-blur-glass {
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+  }
+  
+  .backdrop-blur-heavy {
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+  }
+}
+
+/* Custom Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(45, 177, 110, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(45, 177, 110, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
